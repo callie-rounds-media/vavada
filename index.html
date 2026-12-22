@@ -24,19 +24,19 @@ a.card:hover .cover img{transform:scale(1.04)}
 .who img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.4)}
 @media(max-width:640px){.meta{gap:8px;left:16px;bottom:14px}.grid{gap:14px}}
 </style></head><body>
-<header><img src="https://callierounds.com/walk-the-plank/assets/vavada.svg" alt="Vavada"><span>×</span><span>Callie Rounds</span></header>
+<header><img src="https://callierounds.com/walk-the-plank/assets/vavada.svg" alt="Vavada"></header>
 <h1>Seven <span>concepts.</span></h1>
 <p class="sub">Each led by a different creator.</p>
 <main class="grid" id="g"></main>
 <script>
 const D=[
 ['Walk the Plank','Freddy Chase','walk-the-plank','freddy-ig.jpg'],
+['The Backyard Dream','Callie Rounds','backyard-dream','lead-ig.jpg'],
+['Guests of Honor','Cora Schwan','guests-of-honor','lead-ig.jpg'],
 ["Don't Look Down",'Shelby Robbins','dont-look-down','lead-ig.jpg'],
 ['Tug of War in the Sky','Kyle Zellner','tug-of-war','lead-ig.jpg'],
-['Guests of Honor','Cora Schwan','guests-of-honor','lead-ig.jpg'],
-['Ride the Sky','Noah Lipsitz','ride-the-sky','lead-ig.jpg'],
 ['Zip Line to Paradise','Salah Brooks','zip-line-to-paradise','lead-ig.jpg'],
-['The Backyard Dream','Callie Rounds','backyard-dream','lead-ig.jpg']];
+['Ride the Sky','Noah Lipsitz','ride-the-sky','lead-ig.jpg']];
 const g=document.getElementById('g');
 D.forEach(([t,c,s,a])=>{const u='https://callierounds.com/'+s+'/';g.insertAdjacentHTML('beforeend',
 `<a class="card" href="${u}" target="_blank" rel="noopener"><div class="cover"><img src="${u}assets/og.jpg" alt="${t}" loading="lazy"><div class="meta"><b>${t}</b><span class="who">with <img src="${u}assets/${a}" alt="">${c}</span></div></div></a>`)});
