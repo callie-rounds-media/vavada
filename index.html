@@ -30,7 +30,7 @@ a.card:hover .cover img{transform:scale(1.04)}
 <main class="grid" id="g"></main>
 <script>
 const D=[
-['Walk the Plank','Freddy Chase','walk-the-plank','freddy-ig.jpg'],
+['Walk the Plank','Freddy Chase','walk-the-plank','freddy-ig.jpg','50% 78%'],
 ["Don't Look Down",'Shelby Robbins','dont-look-down','lead-ig.jpg'],
 ['The Backyard Dream','Callie Rounds','backyard-dream','lead-ig.jpg'],
 ['Tug of War in the Sky','Kyle Zellner','tug-of-war','lead-ig.jpg'],
@@ -38,7 +38,7 @@ const D=[
 ['Ride the Sky','Noah Lipsitz','ride-the-sky','lead-ig.jpg'],
 ['Zip Line to Paradise','Salah Brooks','zip-line-to-paradise','lead-ig.jpg']];
 const g=document.getElementById('g');
-D.forEach(([t,c,s,a])=>{const u='https://callierounds.com/'+s+'/';g.insertAdjacentHTML('beforeend',
-`<a class="card" href="${u}" target="_blank" rel="noopener"><div class="cover"><img src="${u}assets/og.jpg" alt="${t}" loading="lazy"><div class="meta"><b>${t}</b><span class="who">with <img src="${u}assets/${a}" alt="">${c}</span></div></div></a>`)});
+D.forEach(([t,c,s,a,pos])=>{const u='https://callierounds.com/'+s+'/';g.insertAdjacentHTML('beforeend',
+`<a class="card" href="${u}"><div class="cover"><img src="${u}assets/og.jpg" alt="${t}" loading="lazy" style="object-position:${pos||'50% 50%'}"><div class="meta"><b>${t}</b><span class="who">with <img src="${u}assets/${a}" alt="">${c}</span></div></div></a>`)});
 </script>
 </body></html>
