@@ -42,11 +42,12 @@ const g=document.getElementById('g');
 D.forEach(([t,c,s,a,pos])=>{const u='https://callierounds.com/'+s+'/';g.insertAdjacentHTML('beforeend',
 `<a class="card" href="${u}"><div class="cover"><img class="cv" alt="${t}" style="object-position:${pos||'50% 50%'}"><div class="meta"><b>${t}</b><span class="who">with <img class="av" src="${u}assets/${a}" alt=""><span class="cn">${c}</span></span></div></div></a>`);
 const k=g.lastElementChild,cv=k.querySelector('.cv'),fb=()=>{if(!cv.src)cv.src=u+'assets/og.jpg'},w=setTimeout(fb,4000);
-fetch('/'+s+'/',{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
+const sync=()=>fetch('/'+s+'/',{cache:'reload'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
 const d=new DOMParser().parseFromString(h,'text/html'),src=q=>{const e=d.querySelector(q),v=e&&e.getAttribute('src');return v&&new URL(v,u).href};
 const m=(d.querySelector('meta[property="og:title"]')?.content||'').match(/^(.+?) · (.+?) × /);
 if(m){k.querySelector('b').textContent=cv.alt=m[1];k.querySelector('.cn').textContent=m[2]}
-const v=src('#hero .bg img'),r=src('#hero .ring img');if(v){cv.onerror=()=>{cv.onerror=null;cv.src=u+'assets/og.jpg'};cv.src=v}if(r)k.querySelector('.av').src=r;
-}).catch(()=>{}).finally(()=>{clearTimeout(w);fb()})});
+const v=src('#hero .bg img'),r=src('#hero .ring img');if(v&&cv.src!=v){cv.onerror=()=>{cv.onerror=null;cv.src=u+'assets/og.jpg'};cv.src=v}if(r)k.querySelector('.av').src=r;
+}).catch(()=>{}).finally(()=>{clearTimeout(w);fb()});
+sync();addEventListener('pageshow',e=>e.persisted&&sync());document.addEventListener('visibilitychange',()=>document.visibilityState=='visible'&&sync())});
 </script>
 </body></html>
